@@ -6,10 +6,9 @@
 
 L'obiettivo principale del progetto è sviluppare un'applicazione **To-Do List** scalabile e distribuita in cloud. Questa applicazione permette agli utenti di creare, modificare e monitorare attività, con funzionalità avanzate di notifiche e gestione utenti. Le richieste chiave del progetto includono:
 
-- **RC1**: Sviluppare un'architettura distribuita basata su microservizi e container, pronta per l'implementazione in cloud.  
-- **RC2**: Garantire che ogni utente possa creare e modificare solo le proprie attività, mantenendo un alto livello di sicurezza e autenticazione.  
-- **RC3**: Implementare un sistema di notifiche in tempo reale per le attività chiuse tramite **Kafka** e bot Telegram/servizio email.  
-- **RC4**: Garantire che l'applicazione sia scalabile in base al carico, supportando una crescita del numero di utenti e attività.  
+- **RC1**: Sviluppare un'architettura distribuita in cloud.  
+- **RC2**: Garantire che ogni utente possa creare e modificare solo le proprie attività, mantenendo un livello di sicurezza e autenticazione.  
+- **RC3**: Implementare un sistema di notifiche in tempo reale per le attività chiuse tramite **Kafka** e bot Telegram/Discord/servizio email.
 
 ---
 
@@ -22,11 +21,11 @@ L'applicazione **To-Do List** opera nel contesto della gestione personale e coll
 1. **Utenti generici**:  
    - Creazione di nuove attività personali.  
    - Modifica e chiusura delle proprie attività.  
-   - Possibilità di "mettersi in ascolto" sulle attività create da altri utenti.  
+   - Possibilità di sottoscriversi alle attività create da altri utenti.  
    - Ricezione di notifiche quando un'attività seguita viene chiusa.  
 
-2. **Amministratori del sistema**:  
-   - Gestione degli utenti.  
+2. **Amministratori di sistema**:  
+   - Gestione degli utenti e delle attività.  
    - Monitoraggio delle performance del sistema e gestione delle notifiche.  
 
 ---
@@ -50,13 +49,7 @@ L'architettura del sistema si basa su diversi componenti chiave:
 
 4. **Event Bus (Kafka)**:  
    - Pubblicazione degli eventi in tempo reale relativi alla chiusura delle attività.  
-   - Interfaccia per consumatori esterni come bot Telegram o servizi di notifica email.  
-
-5. **Bot Telegram (Python)**:  
-   - Consumo degli eventi Kafka per inviare notifiche agli utenti su Telegram.  
-
-6. **Servizio Email (SMTP)**:  
-   - Invio di notifiche via email come alternativa ai bot Telegram.  
+   - Interfaccia come bot Telegram o servizi di notifica email. 
 
 ---
 
@@ -78,45 +71,4 @@ L'architettura del sistema si basa su diversi componenti chiave:
 
 ## **1.4 Architettura del Sistema**
 
-```plantuml
-@startuml
-!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Container.puml
-
-' Definizione dei colori
-!define Container_Color #add8e6
-!define External_System_Color #d3d3d3
-!define Topic_Color #ffcc00
-
-' Sistema principale
-System_Boundary(system, "To-Do List") {
-    
-    Container(frontend, "Frontend", "Vue", "Interfaccia utente per creare e gestire attività")
-    Container(backend, "Backend", "Node",  "Gestisce la logica di business, autenticazione di diversi tipi di utenti e eventi Kafka (in springboot)")
-    Container(database, "Database", "PostgreSQL", "Memorizza utenti, attività e stati delle attività")
-    Container(kafka_event_bus, "Kafka Event Bus", "Gestisce eventi di attività chiuse e notifca con almeno uno dei 3 metodi specificati")
-
-    ' Servizi di notifica (almeno uno)
-    Container_Ext(email_notifier, "Email Notifier", "SMTP Service", "Invia notifiche via email")
-    Container_Ext(discord_bot, "Discord Bot", "Discord API", "Invia notifiche su Discord")
-    Container_Ext(telegram_bot, "Telegram Bot", "Telegram API", "Invia notifiche su Telegram")
-}
-
-' Attori
-Person(user, "User", "Interagisce con il sistema per creare, visualizzare e gestire le proprie attività")
-Person(admin, "Admin", "Gestisce e monitora il sistema")
-
-' Relazioni tra gli attori e i contenitori
-Rel(user, frontend, "Utilizza")
-Rel(admin, frontend, "Monitora")
-
-' Relazioni tra i componenti
-Rel(frontend, backend, "Richieste API")
-Rel(backend, database, "CRUD Attività/Utenti")
-Rel(backend, kafka_event_bus, "Eventi Attività Chiuse")
-
-' Relazioni con almeno uno dei servizi di notifica
-Rel(kafka_event_bus, email_notifier, "Notifiche Email")
-Rel(kafka_event_bus, discord_bot, "Notifiche Discord")
-Rel(kafka_event_bus, telegram_bot, "Notifiche Telegram")
-
-@enduml
+//www.plantuml.com/plantuml/dpng/VLNRRYCt37ttLt3TXpf04Y-mHL7qQND9YqMJm4tYlXgqH3j4DD90qhZT5FsN_aj_hAGiUtmnDZ4ykl1SH97ZpobZp5tZ1X_O6zTPWjUSs_JpU1pnpyibvzTktYMA9lXCFb-Qq8nRXrun5obRn_FnpGyN4rsQFjoF6qoPeYpDRWI1x2bUjie_-1vkQS6Utpbu0aiC9hWGUV31wZh15Y1GsO3lqDgVwCVj_jrVmkpHpPw_YaQpYRAVz7yRzH9QDfkznSAOZnzL-vaLWz16EIUtw6XGQQv3vot6hwDKvkSmV0aNjm7k1J4yWxy787_wrHiSBM99XvNWN-fmAEC_EjB75rc82pI64RfCCeEM8fX860a8bfGoomXpvXNd__uTdXtmpz6yhUclPLJP7uDLUXZ-glXa21o22qis29P1hacmAPq35b5Phgbc-Qme9eRChKvW7G04j2g3tt3nXZ1Y3qaJj9o7aC-EN5dCECT4ukMs3jNN9AIyZFJy-xtE7gW9aT_ViOgSzyS4WfHHv2mvzwtZlwcTMV4sasC9wzhWdQx0TPT4gCz2FOFb7INpobtINFkGUM4GJF20hY4VeFEXbDydQ2W7WQMM32_OO6QnKhn8mL1SyNkXBHoQvL7FS61v9iKveWRPpTRH5CNYdIx0OrrGqyyFBvCrjQcbicBS2BmIwApG34y9M4ucH3kRXwnti9x1TSZ3dUdLvCifvjH1ZJX9dSdHCc9JkL_gj99lvzzWtuG8_J_QSLSvQtTFAARWHrqg6PdAOziYk2ptfrV33bBjqBvLpYKTgKCdrRJVE8wWZQ6Dl5z4LGfjmruqhlIvNodG1CzY2tS41IXkdyYLTc78ihjq35Zy2uPX_VBZSXu9h8VPUGbCCwjBuTBzwc0tuA7gdX9J_gODNgkum7jS_nvuaZGpYM6zWIgptTrfp9kdwIrSRP8odfOUF8m_xg_IMTm3uQOqq87TKrsKZlkaY1rf77N7uxPwxch5dyJj5tqFwglv9EoWe7lSJfqEFfEt-kFqFm00
