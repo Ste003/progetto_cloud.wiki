@@ -51,25 +51,7 @@ L'architettura del sistema si basa su diversi componenti chiave:
    - Pubblicazione degli eventi in tempo reale relativi alla chiusura delle attività.  
    - Interfaccia come bot Telegram o servizi di notifica email. 
 
----
-
-### **1.3 Integrazioni esterne**
-
-- **Identity Provider o autenticazione locale**:  
-   Autenticazione degli utenti tramite credenziali salvate nel database PostgreSQL o integrando un provider esterno.  
-
-- **Kafka**:  
-   Gestione degli eventi per l'invio delle notifiche in tempo reale.  
-
-- **Telegram API**:  
-   Integrazione con un bot per l'invio delle notifiche direttamente agli utenti su Telegram.  
-
-- **SMTP Service**:  
-   Servizio per l'invio delle notifiche via email.  
-
----
-
-## **1.4 Architettura del Sistema**
+## **Architettura del Sistema**
 
 ![image](https://github.com/user-attachments/assets/552c7601-e605-4192-a9f2-2290819e72e3)
 
