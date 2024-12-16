@@ -4,7 +4,7 @@
 
 ### **Obiettivi del progetto**
 
-L'obiettivo principale del progetto è sviluppare un'applicazione **To-Do List** scalabile e distribuita in cloud. Questa applicazione permette agli utenti di creare, modificare e monitorare attività, con funzionalità avanzate di notifiche e gestione utenti. Le richieste chiave del progetto includono:
+L'obiettivo principale del progetto è sviluppare un'applicazione **To-Do List** distribuita in cloud. Questa applicazione permette agli utenti di creare, modificare e monitorare attività, con funzionalità avanzate di notifiche e gestione utenti. Le richieste chiave del progetto includono:
 
 - **RC1**: Sviluppare un'architettura distribuita in cloud.  
 - **RC2**: Garantire che ogni utente possa creare e modificare solo le proprie attività, mantenendo un livello di sicurezza e autenticazione.  
