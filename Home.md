@@ -53,5 +53,4 @@ L'architettura del sistema si basa su diversi componenti chiave:
 
 ## **Architettura del Sistema**
 
-![image](https://github.com/user-attachments/assets/552c7601-e605-4192-a9f2-2290819e72e3)
-
+![image](https://github.com/user-attachments/assets/0df61c5f-b068-4ca9-bfd9-dae05be4aeb5)
