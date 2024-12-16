@@ -1,8 +1,8 @@
 # **To-Do List - Solution Design**
 
-## **1. Introduzione e contesto business**
+## **Introduzione e contesto business**
 
-### **1.1 Obiettivi del progetto**
+### **Obiettivi del progetto**
 
 L'obiettivo principale del progetto è sviluppare un'applicazione **To-Do List** scalabile e distribuita in cloud. Questa applicazione permette agli utenti di creare, modificare e monitorare attività, con funzionalità avanzate di notifiche e gestione utenti. Le richieste chiave del progetto includono:
 
@@ -12,7 +12,7 @@ L'obiettivo principale del progetto è sviluppare un'applicazione **To-Do List**
 
 ---
 
-### **1.2 Contesto business**
+### **Contesto business**
 
 L'applicazione **To-Do List** opera nel contesto della gestione personale e collaborativa delle attività quotidiane, offrendo strumenti semplici ma efficaci per gli utenti.  
 
