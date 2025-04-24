@@ -1,10 +1,10 @@
-# Deployment Model
+# 3. Deployment
 
 Il progetto sfrutta un’architettura ibrida per conciliare i requisiti di Kafka, SSL tramite Cloudflare Tunnel e bot Telegram, mantenendo in cloud PostgreSQL e il frontend in container serverless.
 
 ---
 
-## Componenti principali
+## **3.1 Componenti principali**
 
 | Componente               | Dove gira                               | Provider / Tecnologia               |
 |--------------------------|------------------------------------------|-------------------------------------|
@@ -18,14 +18,14 @@ Il progetto sfrutta un’architettura ibrida per conciliare i requisiti di Kafka
 
 ---
 
-## 1. Database (pgEdge)
+### 1. Database (pgEdge)
 
 - **Tipo**: PostgreSQL managed  
 - **Configurazione**: URL JDBC fornito dal servizio pgEdge (sslmode=require)
 
 ---
 
-## 2. Backend & Event Bus
+### 2. Backend & Event Bus
 
 - **VM su Scaleway** con Docker Compose:
   - **Spring Boot API**  
@@ -37,14 +37,14 @@ Il progetto sfrutta un’architettura ibrida per conciliare i requisiti di Kafka
 
 ---
 
-## 3. Frontend (Vue.js)
+### 3. Frontend (Vue.js)
 
 - **Deploy**: Scaleway Functions (container)  
 - **Accesso**: URL del container su Scaleway  
 
 ---
 
-## 4. Autenticazione OAuth2
+### 4. Autenticazione OAuth2
 
 - **Provider**: Google  
 - **Flow**:
@@ -54,7 +54,7 @@ Il progetto sfrutta un’architettura ibrida per conciliare i requisiti di Kafka
 
 ---
 
-## Tabella degli endpoint
+## **3.2 Tabella degli endpoint**
 
 | Servizio                | Descrizione URL / Indirizzo                   |
 |-------------------------|-----------------------------------------------|
