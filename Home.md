@@ -30,7 +30,7 @@ L'applicazione **To-Do List** opera nel contesto della gestione personale e coll
 
 ---
 
-#### **1.3 Componenti e interazioni**
+### **1.3 Componenti e interazioni**
 
 L'architettura del sistema si basa su diversi componenti chiave:
 
